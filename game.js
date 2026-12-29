@@ -48,7 +48,7 @@ function startHalf() {
   const L = LV[G.lv]; G.waves = G.half ? L.b : L.a; G.wi = 0; G.wt = 1.4; G.boss = null; G.en = []; G.eb = []; G.sh = []; G.q = []; G.em = []; G.leave = 0; G.done = 0; G.p.inv = 2;
   if (GFX) GFX.prep(G.lv); show('play'); Snd.play(L.song); say(G.half ? 'Vidare!' : L.name, G.half ? L.bn + ' väntar längre fram' : 'Bana ' + (G.lv + 1 + G.loop * 3)); hud(); save();
 }
-function say(a, b = '') { const m = $('#msg'); m.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = b; m.append(s); } m.style.opacity = 1; msgT = 2.2; }
+function say(a, b = '') { const m = $('#msg'); m.textContent = ''; const h = document.createElement('span'); h.textContent = a; m.append(h); if (b) { const s = document.createElement('small'); s.textContent = b; m.append(s); } m.style.opacity = 1; msgT = 2.2; }
 
 // ---------- Fiender ----------
 const hard = () => [1, 1.8, 2.8][G.lv] * (1 + G.loop * .9), bspd = () => 118 + G.lv * 18 + G.loop * 25;
@@ -176,7 +176,7 @@ function openShop() { if (GFX) setTimeout(() => GFX.prep(G ? G.lv : 0), 500); Sn
 function offer(i) { const n = G.up[i.k]; if (n === undefined) return { p: i.p, d: i.d[0], full: i.k === 'fix' ? G.hp >= maxHp() : i.k === 'bomb' ? G.bombs >= 6 : G.lives >= 6, lab: i.k === 'fix' ? Math.ceil(G.hp) + '/' + maxHp() : 'Har ' + (i.k === 'bomb' ? G.bombs : G.lives) }; return { p: i.p[n], d: i.d[Math.min(n, i.d.length - 1)], full: n >= i.p.length, lab: 'Nivå ' + n + '/' + i.p.length }; }
 function drawShop() {
   $('#cash').textContent = num(G.cash) + ' glöd';
-  $('#items').innerHTML = ITEMS.map((i, k) => { const o = offer(i); return `<button data-i="${k}" aria-disabled="${o.full || o.p > G.cash}">${i.n}<span>${o.full ? (i.k === 'fix' ? 'Skrovet är helt' : 'Du har max') : o.d}</span><em><b>${o.full ? '–' : num(o.p)}</b><b>${o.lab}</b></em></button>`; }).join('');
+  $('#items').innerHTML = ITEMS.map((i, k) => { const o = offer(i); return `<button data-i="${k}" aria-disabled="${o.full || o.p > G.cash}"><strong>${i.n}</strong><span>${o.full ? (i.k === 'fix' ? 'Skrovet är helt' : 'Du har max') : o.d}</span><em><b>${o.full ? '–' : num(o.p)}</b><b>${o.lab}</b></em></button>`; }).join('');
 }
 $('#items').addEventListener('click', ev => {
   const t = ev.target.closest('button'); if (!t) return; const i = ITEMS[t.dataset.i], o = offer(i);
@@ -255,7 +255,7 @@ function render(d) {
   if (mode !== 'end' && (p.inv <= 0 || G.leave || (G.t * 14 | 0) % 2)) { const t = p.vx / 300; dr(S.ship, p.x, p.y, t * .16, 1 - Math.abs(t) * .22, 1); for (let i = 0; i < G.up.pal; i++) dr(S.pal, p.x + (i ? 40 : -40), p.y + 8 + Math.sin(G.t * 5 + i) * 3); }
   for (const f of G.fx) { const q = 1 - f.t / f.l; if (f.ring) { ctx.globalAlpha = q; ctx.strokeStyle = '#fff4e6'; ctx.lineWidth = 7 * q; ctx.beginPath(); ctx.arc(f.x, f.y, f.ring * (1 - q * q) + 3, 0, TAU); ctx.stroke(); } else { ctx.globalAlpha = q; ctx.fillStyle = f.col; const r = f.r * (q + .3); ctx.fillRect(f.x - r, f.y - r, r * 2, r * 2); } } ctx.globalAlpha = 1;
   for (const e of G.eb) dr(S.eb, e.x, e.y);
-  ctx.font = '700 13px "Avenir Next",Avenir,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffe9a8'; for (const t of G.tx) { ctx.globalAlpha = 1 - t.t / .7; ctx.fillText(t.s, t.x, t.y); } ctx.globalAlpha = 1;
+  ctx.font = '12px "Polar Block",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffe9a8'; for (const t of G.tx) { ctx.globalAlpha = 1 - t.t / .7; ctx.fillText(t.s, t.x, t.y); } ctx.globalAlpha = 1;
   if (G.nova > 0) { const q = G.nova / .7; ctx.globalAlpha = q * .8; ctx.fillStyle = '#ffb638'; ctx.beginPath(); ctx.arc(p.x, p.y, (1 - q) * 900, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
 }
 function frame(t) { const d = Math.min(.04, (t - last) / 1000 || 0); last = t; if (mode === 'play') { update(d); } if (msgT > 0 && (msgT -= d) <= 0) $('#msg').style.opacity = 0; if (GFX || mode !== 'shop') render(d); requestAnimationFrame(frame); }

@@ -11,57 +11,61 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts.css">
 <style>
-:root{--natt:#241433;--djup:#160b22;--sno:#fff4e6;--glod:#ffb638;--korall:#ff5a4d;--petrol:#1d5a66;
+:root{--ik:linear-gradient(180deg,#fff calc(50% - .36em),#d6fff3 calc(50% - .18em),#4ff0b6 50%,#2a98a4 calc(50% + .04em),#a184ff calc(50% + .22em),#f3c4ff calc(50% + .4em));--is:linear-gradient(180deg,#fff 8%,#d6fff3 32%,#4ff0b6 50%,#2a98a4 54%,#a184ff 72%,#f3c4ff 94%);--natt:#241433;--djup:#160b22;--sno:#fff4e6;--glod:#ffb638;--korall:#ff5a4d;--petrol:#1d5a66;
 --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--djup);color:var(--sno);color-scheme:dark;
-font:16px/1.4 "Avenir Next",Avenir,"Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+font:14px/1.5 "Polar Text","Avenir Next",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
 #stage{position:fixed;overflow:hidden;background:var(--natt)}
 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}#gl{pointer-events:none}
 [hidden]{display:none!important}
-h1,h2,.big,button{font-family:Futura,"Avenir Next Condensed","Arial Narrow",sans-serif;font-weight:800;font-stretch:condensed}
-button{color:inherit;border:0;font-size:18px;min-height:48px;border-radius:14px;padding:10px 18px;touch-action:manipulation;cursor:pointer}
+h1,h2,.big,button{font-family:"Polar Block",Futura,sans-serif;font-weight:400}
+b,em{font-weight:400}
+h1,h2,#score,#msg span{background:var(--is);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;filter:drop-shadow(0 2px 0 #0b0614) drop-shadow(0 0 5px #0b0614)}
+button{color:inherit;border:0;font-size:15px;min-height:48px;border-radius:14px;padding:10px 18px;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.pri{background:var(--korall);color:#2a0710;font-size:22px;box-shadow:inset 0 1px 0 #ffffff70,0 6px 26px #ff5a4d55}
-.pri:active{transform:scale(.98)}
-.sec{background:#ffffff24}
+.pri,.sec,#pbtn,#items strong{background:var(--ik);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #0b0614) drop-shadow(0 0 5px #0b0614)}
+.pri{font-size:27px;min-height:56px}.sec{font-size:17px}
+.pri:active,.sec:active,#pbtn:active,#items button:active{transform:scale(.95);opacity:.75}
 #hud{position:absolute;inset:0;pointer-events:none;padding:calc(var(--t) + 8px) 12px calc(var(--b) + 14px)}
 #hud .top{display:grid;grid-template-columns:1fr auto 48px;gap:10px;align-items:start}
-#score{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
-#info{font-size:14px;margin-top:4px;color:#ffe0b0;font-weight:600}
+#score{font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+#info{font-size:12px;margin-top:4px;color:#ffe0b0;font-weight:400}
 #hpbox{width:116px;height:7px;border-radius:4px;background:#ffffff2e;overflow:hidden;margin-top:9px}
 #hp{height:100%;background:var(--sno);transform-origin:left}
-#lives{font-size:14px;text-align:right;font-weight:600;margin-top:3px}
-#pbtn{pointer-events:auto;width:48px;height:48px;padding:0;background:#0006}
-#bbtn{pointer-events:auto;position:absolute;right:14px;bottom:calc(var(--b) + 22px);width:74px;height:74px;border-radius:50%;padding:0;background:#1a0c22a8;color:var(--glod);font-size:15px;line-height:1.05;box-shadow:inset 0 0 0 2px var(--glod),inset 0 0 18px #ffb63855}
-#bbtn b{display:block;font-size:24px}#bbtn.none{opacity:.35}
-#bossbar{position:absolute;left:12px;right:12px;top:calc(var(--t) + 68px);font-size:14px;font-weight:700}
+#lives{font-size:12px;text-align:right;font-weight:400;margin-top:3px}
+#pbtn{pointer-events:auto;width:48px;height:48px;padding:0;font-size:20px}
+#bbtn{pointer-events:auto;position:absolute;right:14px;bottom:calc(var(--b) + 22px);width:74px;height:74px;border-radius:50%;padding:0;background:#1a0c22a8;color:var(--glod);font-size:10px;line-height:1.05;box-shadow:inset 0 0 0 2px var(--glod),inset 0 0 18px #ffb63855}
+#bbtn b{display:block;font-size:22px;margin-bottom:3px}#bbtn.none{opacity:.35}
+#bossbar{position:absolute;left:12px;right:12px;top:calc(var(--t) + 68px);font-size:14px;font-weight:400}
 #bossbar i{display:block;height:7px;border-radius:4px;background:#0008;margin-top:3px;overflow:hidden}
 #bossbar u{display:block;height:100%;background:#ff7ad0;transform-origin:left}
-#msg{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:34px;line-height:1.05;padding:0 20px;text-shadow:0 1px 18px #000b;transition:opacity .3s;opacity:0;pointer-events:none}
-#msg small{display:block;font:600 17px/1.4 "Avenir Next",Avenir,sans-serif;margin-top:6px}
+#msg{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:30px;line-height:1.2;padding:0 16px;transition:opacity .3s;opacity:0;pointer-events:none}
+#msg span{display:block;padding-top:.1em}
+#msg small{display:block;text-shadow:0 1px 6px #000;font:400 15px/1.5 "Polar Text",sans-serif;margin-top:6px}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:calc(var(--t) + 20px) 22px calc(var(--b) + 24px)}
 #title{justify-content:flex-end;background:linear-gradient(#0000 48%,#0b0614d0 78%)}
-#title h1{font-size:clamp(46px,17vw,66px);line-height:.95;margin:0;text-shadow:0 2px 24px #0009}
+#title h1{font-size:clamp(40px,14.4vw,60px);line-height:1.15;margin:0}
 #title p,.dark p{margin:0}
-#best{font-weight:700;color:#ffd58a}
-#tip{font-size:14px;background:#160b22b8;border-radius:12px;padding:10px 12px}
+#best{font-weight:400;color:#ffd58a}
+#tip{font-size:12px;background:#160b22b8;border-radius:12px;padding:10px 12px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dark{background:#160b22d9;justify-content:center}
-.dark h2{font-size:42px;line-height:1.05;margin:0}
-.stat{font-size:20px;font-weight:600}
+.dark h2{font-size:34px;line-height:1.2;margin:0}
+.stat{font-size:16px;font-weight:400}
 #shop{padding-inline:0;gap:0;padding-top:0;padding-bottom:0}
 #shop .art{flex:none;height:31%}
 #shop>:not(.art){background:#170c20}
 #shop .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px 8px;box-shadow:0 -1px 0 #ffffff30}
-#shop h2{margin:0;font-size:26px}#cash{font-size:24px;white-space:nowrap;color:var(--glod)}
-#say{padding:10px 18px 0;margin:0;min-height:54px;font-size:15px}
+#shop h2{margin:0;font-size:20px;line-height:1.3}#cash{font-size:17px;white-space:nowrap;color:var(--glod)}
+#say{padding:10px 18px 0;margin:0;min-height:52px;font-size:13px}
 #items{flex:1;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:8px 14px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
-#items button{touch-action:pan-y;text-align:left;background:#36203f;box-shadow:inset 0 1px 0 #ffffff24;padding:10px 12px;font-size:17px;line-height:1.15;display:grid;gap:3px;align-content:space-between;min-height:104px}
-#items span{font:500 13px/1.25 "Avenir Next",Avenir,sans-serif;color:#ffdcc9}
-#items em{font-style:normal;color:var(--glod);display:flex;justify-content:space-between;font-size:16px}
-#items button[aria-disabled=true]{background:#22142b;box-shadow:none}#items button[aria-disabled=true] em{color:#c9a7b5}
+#items button{touch-action:pan-y;text-align:left;background:none;border-radius:0;border-bottom:1px solid #ffffff1f;padding:10px 12px;font-size:14px;line-height:1.2;display:grid;gap:3px;align-content:space-between;min-height:98px}
+#items span{font:400 12px/1.35 "Polar Text",sans-serif;color:#ffdcc9}
+#items em{font-style:normal;color:var(--glod);display:flex;justify-content:space-between;font-size:12px}
+#items strong{font-weight:400;font-size:15px}#items button[aria-disabled=true] strong{opacity:.55}#items button[aria-disabled=true] em{color:#c9a7b5}
 #shop .ft{padding:10px 18px calc(var(--b) + 16px)}#shop .ft button{width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
