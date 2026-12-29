@@ -51,6 +51,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #title p,.dark p{margin:0}
 #best{font-weight:400;color:#ffd58a}
 #tip{font-size:12px;background:#160b22b8;border-radius:12px;padding:10px 12px}
+#inst{font-size:13px;line-height:1.4;background:#160b22d9;border-radius:12px;padding:12px 14px}
+#inst p{color:var(--glod)}#inst ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+#inst li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center}
+#inst svg{width:24px;height:24px;fill:none;stroke:#4ff0b6;stroke-width:2}
+@media(max-height:700px){#title{gap:6px}#title h1{font-size:38px}#title:has(#inst:not([hidden]))>p:not(#best){display:none}#title .pri{min-height:48px}#inst{padding:9px 12px}#inst ol{gap:4px;margin-top:5px}}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dark{background:#160b22d9;justify-content:center}
 .dark h2{font-size:34px;line-height:1.2;margin:0}
@@ -75,11 +80,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="bossbar" hidden><span></span><i><u></u></i></div>
 <button id="bbtn" aria-label="Avfyra bloss"><b id="bn">2</b>Bloss</button></div>
 <div id="msg" class="big" role="status"></div>
-<div id="title" class="ov"><h1>Polar&shy;glöd</h1>
+<div id="title" class="ov"><h1>Polarglöd</h1>
 <p>Flyg Skatan genom polarnatten, skjut sönder frostmaskinerna och ta hem elden.</p><p id="best"></p>
 <button id="start" class="pri">Starta</button><button id="cont" class="sec" hidden>Fortsätt</button>
 <div class="row"><button class="sec mus"></button><button class="sec sfx"></button></div>
-<div id="tip"></div></div>
+<div id="tip"></div>
+<div id="inst" hidden><p>Spela i helskärm: spara som ikon</p><ol>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg><span id="i1"></span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span id="i2"></span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM10 8l5 4-5 4z"/></svg><span>Starta spelet från ikonen</span></li></ol></div></div>
 <div id="pause" class="ov dark" hidden><h2>Paus</h2><p>Dra var som helst för att styra. Skatan skjuter själv. Blosset rensar skärmen.</p>
 <button id="resume" class="pri">Spela vidare</button><div class="row"><button class="sec mus"></button><button class="sec sfx"></button></div><button id="quit" class="sec">Avsluta till menyn</button></div>
 <div id="end" class="ov dark" hidden><h2></h2><p class="stat"></p><button id="again" class="pri"></button><button id="menu" class="sec">Till menyn</button></div>

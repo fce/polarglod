@@ -46,7 +46,7 @@ function begin(s) {
 function save() { store.set('run', { lv: G.lv, half: G.half, loop: G.loop, score: G.score, cash: G.cash, lives: G.lives, bombs: G.bombs, up: G.up, keep: G.hp }); }
 function startHalf() {
   const L = LV[G.lv]; G.waves = G.half ? L.b : L.a; G.wi = 0; G.wt = 1.4; G.boss = null; G.en = []; G.eb = []; G.sh = []; G.q = []; G.em = []; G.leave = 0; G.done = 0; G.p.inv = 2;
-  if (GFX) GFX.prep(G.lv); show('play'); Snd.play(L.song); say(G.half ? 'Vidare!' : L.name, G.half ? L.bn + ' väntar längre fram' : 'Bana ' + (G.lv + 1 + G.loop * 3)); hud(); save();
+  if (GFX) GFX.prep(G.lv); show('play'); Snd.play(L.song); say(G.half ? 'Vidare!' : L.name, G.half ? L.bn + ' väntar längre fram' : !G.lv && !G.loop && matchMedia('(pointer:coarse)').matches ? 'Dra med fingret för att styra' : 'Bana ' + (G.lv + 1 + G.loop * 3)); hud(); save();
 }
 function say(a, b = '') { const m = $('#msg'); m.textContent = ''; const h = document.createElement('span'); h.textContent = a; m.append(h); if (b) { const s = document.createElement('small'); s.textContent = b; m.append(s); } m.style.opacity = 1; msgT = 2.2; }
 
@@ -202,8 +202,12 @@ function end(win) {
 }
 function title() {
   G = null; show('title'); Snd.play('title'); $('#best').textContent = best ? 'Rekord ' + num(best) : ''; const r = store.get('run', null); $('#cont').hidden = !r; if (r) $('#cont').textContent = `Fortsätt på ${LV[r.lv].name}`;
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), sa = navigator.standalone || matchMedia('(display-mode:standalone)').matches;
-  $('#tip').textContent = ios && !sa && self === top ? 'Installera: tryck på Dela i Safari och välj Lägg till på hemskärmen.' : ios || matchMedia('(pointer:coarse)').matches ? 'Dra var som helst för att styra. Skatan skjuter själv.' : 'Dra med musen eller använd pilarna. B avfyrar bloss, P pausar.';
+  // Visa hur man sparar som ikon, men bara på telefon och bara om spelet inte redan startats från en ikon
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), touch = ios || /Android/.test(ua);
+  const app = navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(m => matchMedia(`(display-mode:${m})`).matches), inst = touch && !app && self === top;
+  $('#inst').hidden = !inst; $('#tip').hidden = inst;
+  if (inst) { if (!ios) $('#inst path').setAttribute('d', 'M12 4v3M12 10.5v3M12 17v3'); $('#i1').textContent = ios ? 'Tryck på Dela, ibland under knappen med tre prickar' : 'Öppna webbläsarens meny med tre prickar'; $('#i2').textContent = ios ? 'Välj Lägg till på hemskärmen' : 'Välj Installera app eller Lägg till på startskärmen'; }
+  $('#tip').textContent = touch || matchMedia('(pointer:coarse)').matches ? 'Dra var som helst för att styra. Skatan skjuter själv.' : 'Dra med musen eller använd pilarna. B avfyrar bloss, P pausar.';
 }
 function pause() { if (mode === 'play') { show('pause'); } }
 $('#start').onclick = () => { Snd.init(); begin(fresh()); };
